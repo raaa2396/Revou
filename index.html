@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Todo List</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 0;
+    }
+
+    .container {
+      background: #fff;
+      padding: 20px 30px;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+      width: 400px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+
+    .input-group {
+      display: flex;
+      gap: 5px;
+      margin-bottom: 15px;
+    }
+
+    input[type="text"], input[type="date"] {
+      flex: 1;
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+
+    button {
+      background: #4CAF50;
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #45a049;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: 8px;
+      text-align: center;
+    }
+
+    th {
+      background: #f1f1f1;
+      border-radius: 6px;
+    }
+
+    .status {
+      font-weight: bold;
+      color: #ff9800;
+    }
+
+    .done {
+      text-decoration: line-through;
+      color: #888;
+    }
+
+    .delete-btn {
+      background: #e74c3c;
+    }
+
+    .delete-btn:hover {
+      background: #c0392b;
+    }
+
+    .done-btn {
+      background: #3498db;
+    }
+
+    .done-btn:hover {
+      background: #2980b9;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>✅ Todo List</h1>
+    <div class="input-group">
+      <input type="text" id="taskInput" placeholder="Add a todo ...">
+      <input type="date" id="dueDate">
+      <button onclick="addTask()">+</button>
+    </div>
+    <button onclick="deleteAll()" style="width:100%;margin-bottom:10px;">Delete All</button>
+    <table>
+      <thead>
+        <tr>
+          <th>Task</th>
+          <th>Due</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="taskList">
+        <tr><td colspan="4">No task found</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <script>
+    function addTask() {
+      let taskInput = document.getElementById("taskInput").value;
+      let dueDate = document.getElementById("dueDate").value;
+
+      if (!taskInput) return alert("Please enter a task!");
+
+      let table = document.getElementById("taskList");
+      if (table.rows[0].cells[0].innerText === "No task found") {
+        table.innerHTML = "";
+      }
+
+      let row = table.insertRow();
+      row.insertCell(0).innerText = taskInput;
+      row.insertCell(1).innerText = dueDate || "-";
+      row.insertCell(2).innerHTML = `<span class="status">Pending</span>`;
+      row.insertCell(3).innerHTML = `
+        <button class="done-btn" onclick="markDone(this)">Done</button>
+        <button class="delete-btn" onclick="deleteTask(this)">Delete</button>
+      `;
+
+      document.getElementById("taskInput").value = "";
+      document.getElementById("dueDate").value = "";
+    }
+
+    function deleteTask(btn) {
+      let row = btn.parentNode.parentNode;
+      row.parentNode.removeChild(row);
+
+      let table = document.getElementById("taskList");
+      if (table.rows.length === 0) {
+        table.innerHTML = `<tr><td colspan="4">No task found</td></tr>`;
+      }
+    }
+
+    function deleteAll() {
+      document.getElementById("taskList").innerHTML = `<tr><td colspan="4">No task found</td></tr>`;
+    }
+
+    function markDone(btn) {
+      let row = btn.parentNode.parentNode;
+      row.cells[0].classList.add("done");
+      row.cells[2].innerHTML = `<span style="color:green;font-weight:bold;">Done</span>`;
+      btn.disabled = true;
+    }
+  </script>
+</body>
+</html>
